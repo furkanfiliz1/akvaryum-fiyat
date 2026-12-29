@@ -3,6 +3,7 @@ import {
   Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView,
   StatusBar, StyleSheet, Text, TextInput, View, useWindowDimensions,
 } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { calculate, groups } from './calculator';
 
@@ -110,6 +111,13 @@ function CalculatorScreen() {
           <View style={[styles.card, styles.summaryCard]} onLayout={({ nativeEvent }) => {
             summaryBottom.current = nativeEvent.layout.y + nativeEvent.layout.height;
           }}>
+            <LinearGradient
+              pointerEvents="none"
+              colors={['#A8792D', '#966923', '#80541B']}
+              start={{ x: 1, y: 0 }}
+              end={{ x: 0, y: 1 }}
+              style={StyleSheet.absoluteFill}
+            />
             <Text style={[styles.summaryLabel, styles.summaryCaption]}>Sipariş toplamı</Text>
             <Text accessibilityLiveRegion="polite" style={[styles.quote, styles.summaryAmount]} adjustsFontSizeToFit numberOfLines={1}>{quote}</Text>
             <DetailRow summary label="Tek akvaryum" value={result ? price(result.quote / count) : '—'} />
@@ -175,10 +183,10 @@ const styles = StyleSheet.create({
   title: { fontSize: 32, fontWeight: '800', letterSpacing: -1.25, color: '#111111', marginBottom: 7 },
   card: { borderRadius: 22, padding: 16, backgroundColor: '#ffffff', gap: 11 },
   cardTitle: { fontSize: 21, fontWeight: '750', color: '#111111', letterSpacing: -0.55 },
-  summaryCard: { backgroundColor: '#111B23' },
-  summaryCaption: { color: '#F6F1E6' },
-  summaryAmount: { color: '#EED28B' },
-  summaryDivider: { borderColor: '#6C5B42' },
+  summaryCard: { backgroundColor: '#966923', overflow: 'hidden' },
+  summaryCaption: { color: '#FFFFFF', textShadowColor: '#5D3B16', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 2 },
+  summaryAmount: { color: '#FFFFFF' },
+  summaryDivider: { borderColor: 'rgba(255,255,255,0.35)' },
   summaryLabel: { fontSize: 15, color: '#454545', fontWeight: '600' },
   quote: { fontSize: 42, fontWeight: '800', letterSpacing: -1.6, color: '#111111', fontVariant: ['tabular-nums'] },
   fields: { flexDirection: 'row', gap: 9 },
