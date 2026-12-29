@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Akvaryum Fiyat",
+    "slug": "akvaryum-fiyat",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "android": { "package": "com.akvaryumfiyat.hesaplayici" },
+    "web": { "bundler": "metro", "output": "single", "favicon": "./assets/icon.png" },
+    "experiments": { "baseUrl": "/akvaryum-fiyat" }
+  }
+}

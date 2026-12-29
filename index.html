@@ -1,31 +1,37 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#073e38">
-<link rel="manifest" href="./app.webmanifest">
-<link rel="apple-touch-icon" href="./icon-192.png">
-<title>Akvaryum Fiyat Hesaplayıcı</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#eff5f4;color:#162f34;font:16px system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:clamp(16px,5vw,48px)}h1{font-size:clamp(27px,5vw,44px);letter-spacing:-.045em;margin:0 0 23px}h2{font-size:18px;margin:0 0 14px}h2.section{margin-top:22px}.layout,.stack{display:grid;gap:16px;min-width:0}.layout{grid-template-columns:1.08fr 1fr;align-items:start}.card{background:white;border:1px solid #d6e3e0;border-radius:19px;padding:clamp(14px,3vw,23px);min-width:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 10px}.dimensions{grid-template-columns:repeat(3,minmax(0,1fr))}label{font-size:14px;font-weight:650}.field{display:flex;align-items:center;gap:5px;margin-top:5px;background:#f5f9f8;border:1px solid #d6e3e0;border-radius:9px;padding:0 8px;min-width:0}.field:focus-within{outline:2px solid #09695a}.field:has([aria-invalid=true]){border-color:#a32e26}input{height:43px;width:100%;min-width:0;background:none;border:0;outline:0;color:inherit;font:inherit;font-size:16px}.field small{white-space:nowrap;color:#4d666a}details{margin-top:18px;padding-top:13px;border-top:1px solid #d6e3e0}summary{cursor:pointer;color:#09695a;font-weight:650}details .grid{margin-top:12px}.offer{background:#073e38;color:white}.offer h2{color:#bce8dd;font-size:15px}.offer output{font-size:clamp(31px,6vw,47px);font-weight:800;letter-spacing:-.04em;display:block;overflow-wrap:anywhere}.offer dl{margin:14px 0 0}.offer .kv{border-color:#ffffff36}.kv{display:flex;justify-content:space-between;gap:9px;border-top:1px solid #d6e3e0;padding:9px 0;font-size:14px}.kv dd{margin:0;text-align:right;font-weight:700;overflow-wrap:anywhere}dl{margin:0}p{font-size:13px;color:#4d666a;margin:9px 0 0}#error{color:#a32e26}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 0;border-bottom:1px solid #d6e3e0}th:last-child,td:last-child{text-align:right}tbody tr:last-child>*{border-bottom:0}@media(max-width:700px){.layout{grid-template-columns:1fr}}
-</style>
-<main>
-<h1>Akvaryum fiyat hesaplayıcı</h1>
-<div class="layout">
-<form id="calculator" class="card" autocomplete="off">
-<h2>Akvaryum ölçüleri</h2>
-<div class="grid dimensions" id="dimensions"></div>
-<h2 class="section">Fiyat ve maliyet</h2>
-<div class="grid" id="prices"></div>
-<p>Ek bedeli akvaryum başına işçilik ve kâr için kullanabilirsin.</p>
-<details><summary>Standart cam levhası ölçüleri</summary><div class="grid" id="sheets"></div></details>
-<p id="error" role="status" hidden></p>
-</form>
-<div class="stack">
-<section class="card offer"><h2>Müşteriye verilecek toplam fiyat</h2><output id="quote" aria-live="polite">—</output><dl id="single"></dl></section>
-<section class="card"><h2>Maliyet dökümü</h2><dl id="costs"></dl><p id="sheet-note"></p></section>
-<section class="card"><h2>Cam kesim listesi</h2><table><thead><tr><th scope="col">Parça</th><th scope="col">Ölçü (cm)</th><th scope="col">Adet</th></tr></thead><tbody id="cuts"></tbody></table><p>Taban içte, yanlar ön ve arka cam arasında. Kesim öncesinde montaj payını doğrula.</p></section>
-</div></div>
-</main>
-<script src="./app.js"></script>
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Akvaryum Fiyat</title>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <link rel="icon" href="/akvaryum-fiyat/favicon.ico" /><meta name="theme-color" content="#eeeeee"><link rel="manifest" href="./app.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"></head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript>
+      Uygulamayı açmak için JavaScript’i etkinleştir.
+    </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="/akvaryum-fiyat/_expo/static/js/web/index-bd52046a801a41d7e063dce2103dc900.js" defer></script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(console.warn)</script></body>
 </html>
