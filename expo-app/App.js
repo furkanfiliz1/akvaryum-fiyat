@@ -60,8 +60,13 @@ function Disclosure({ label, open, onPress, children }) {
   );
 }
 
-function DetailRow({ label, value }) {
-  return <View style={styles.detailRow}><Text style={styles.detailLabel}>{label}</Text><Text style={styles.detailValue}>{value}</Text></View>;
+function DetailRow({ label, value, summary = false }) {
+  return (
+    <View style={[styles.detailRow, summary && styles.summaryDivider]}>
+      <Text style={[styles.detailLabel, summary && styles.summaryCaption]}>{label}</Text>
+      <Text style={[styles.detailValue, summary && styles.summaryAmount]}>{value}</Text>
+    </View>
+  );
 }
 
 function CalculatorScreen() {
@@ -102,12 +107,12 @@ function CalculatorScreen() {
           contentContainerStyle={styles.screen}
         >
           <Text accessibilityRole="header" style={styles.title}>Akvaryum fiyatı</Text>
-          <View style={styles.card} onLayout={({ nativeEvent }) => {
+          <View style={[styles.card, styles.summaryCard]} onLayout={({ nativeEvent }) => {
             summaryBottom.current = nativeEvent.layout.y + nativeEvent.layout.height;
           }}>
-            <Text style={styles.summaryLabel}>Sipariş toplamı</Text>
-            <Text accessibilityLiveRegion="polite" style={styles.quote} adjustsFontSizeToFit numberOfLines={1}>{quote}</Text>
-            <DetailRow label="Tek akvaryum" value={result ? price(result.quote / count) : '—'} />
+            <Text style={[styles.summaryLabel, styles.summaryCaption]}>Sipariş toplamı</Text>
+            <Text accessibilityLiveRegion="polite" style={[styles.quote, styles.summaryAmount]} adjustsFontSizeToFit numberOfLines={1}>{quote}</Text>
+            <DetailRow summary label="Tek akvaryum" value={result ? price(result.quote / count) : '—'} />
           </View>
           <View style={styles.card}>
             <Text accessibilityRole="header" style={styles.cardTitle}>Dış ölçüler</Text>
@@ -170,6 +175,10 @@ const styles = StyleSheet.create({
   title: { fontSize: 32, fontWeight: '800', letterSpacing: -1.25, color: '#111111', marginBottom: 7 },
   card: { borderRadius: 22, padding: 16, backgroundColor: '#ffffff', gap: 11 },
   cardTitle: { fontSize: 21, fontWeight: '750', color: '#111111', letterSpacing: -0.55 },
+  summaryCard: { backgroundColor: '#111B23' },
+  summaryCaption: { color: '#F6F1E6' },
+  summaryAmount: { color: '#EED28B' },
+  summaryDivider: { borderColor: '#6C5B42' },
   summaryLabel: { fontSize: 15, color: '#454545', fontWeight: '600' },
   quote: { fontSize: 42, fontWeight: '800', letterSpacing: -1.6, color: '#111111', fontVariant: ['tabular-nums'] },
   fields: { flexDirection: 'row', gap: 9 },
